@@ -46,9 +46,9 @@ def opslaan(items):
         d["datum"] = str(i.datum)
         d["type"] = type(i).__name__
         lijst.append(d)
-     with open ("items.json","w", encoding="utf-8") as f:
+    with open ("items.json","w", encoding="utf-8") as f:
          json.dump(lijst, f, indent=4)
-     print("opgeslagen")
+    print("opgeslagen")
 
 def inlezen():
     try:
@@ -74,11 +74,14 @@ if __name__ =="__main__":
         keuze = input("Keuze: ")
 
         if keuze == "1":
-            soort = input(Boek, film of serie? (b/f/s): ").lower()
+            soort = input("Boek, film of serie? (b/f/s): ").lower()
             try: 
                 titel = input("Titel: ")
                 genre = input("Genre: ")
                 rating = int(input("rating: "))
+                if rating < 1 or rating > 10:
+                    print("Rating moet tussen 1 en 10 liggen.")
+                    continue
                 if soort == "b":
                     items.append(Boek(titel, genre, rating, int(input("Aantal pagina's: "))))
                 elif soort == "f":
@@ -103,7 +106,7 @@ if __name__ =="__main__":
             break
 
         else:
-            print(ongeldige keuze.")
+            print("Ongeldige keuze.")
                                          
                                          
                                              
