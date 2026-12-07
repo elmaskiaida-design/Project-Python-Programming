@@ -78,29 +78,29 @@ if __name__ =="__main__":
             try: 
                 titel = input("Titel: ")
                 genre = input("Genre: ")
-                rating = int(input("rating: "))
+                rating = int(input("Rating: "))
                 if rating < 1 or rating > 10:
                     print("Rating moet tussen 1 en 10 liggen.")
                     continue
                 if soort == "b":
                     items.append(Boek(titel, genre, rating, int(input("Aantal pagina's: "))))
                 elif soort == "f":
-                     items.append(Film(titel, genre, rating, int(input("Duur in minuten: "))))
+                    items.append(Film(titel, genre, rating, int(input("Duur in minuten: "))))
                 elif soort == "s":
-                      items.append(Serie(titel, genre, rating, int(input("Aantal seizoenen: "))))
+                    items.append(Serie(titel, genre, rating, int(input("Aantal seizoenen: "))))
                 else:
-                     print("Ongeldige keuze.")
+                    print("Ongeldige keuze.")
             except ValueError:
                 print("Geef een geldig getal in.")
 
         elif keuze == "2":
-             if not items:
+            if not items:
                  print("Nog geen items.")
-             for i in items:
+            for i in items:
                  print(type(i).__name__ +":", i)
 
         elif keuze =="3":
-             opslaan(items)
+            opslaan(items)
 
         elif keuze =="4":
             break
